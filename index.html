@@ -162,9 +162,9 @@ order.forEach(type=>{
   let k = 0; /* cell 板块内序号，对应 assets/bar_XX.png（由 tools/gen_bar_previews.py 生成） */
   palettes.filter(p=>p.type===type).forEach(p=>{
     k++;
-    /* 细胞类型板块：顶部插入条形图示意（脚本生成，图片缺失时自动隐藏） */
+    /* 细胞类型板块：顶部插入竖条示意（脚本生成，图片缺失时自动隐藏） */
     const barImg = type==='cell'
-      ? `<img class="barimg" src="assets/bar_${String(k).padStart(2,'0')}.png" alt="色板条形图" loading="lazy" onerror="this.style.display='none'"><div class="barcap">色板条形图</div>`
+      ? `<img class="barimg" src="assets/bar_${String(k).padStart(2,'0')}.png" alt="色板竖条图" loading="lazy" onerror="this.style.display='none'"><div class="barcap">色板竖条图</div>`
       : '';
     const card = document.createElement('div');
     card.className = 'card';

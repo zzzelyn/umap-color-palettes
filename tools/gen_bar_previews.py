@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-为「细胞类型分类」板块的每组配色生成一张横条排行示意图（每色一根横条 + 右侧 HEX）。
+为「细胞类型分类」板块的每组配色生成一张竖条示意图（每色一根竖条，等高并列）。
 
 用法：
     python tools/gen_bar_previews.py
@@ -39,31 +39,13 @@ def extract_cell_palettes(path):
 
 
 def gen_bar(colors):
-    """生成横条排行示意图：每个颜色一根横条，条长递减，右侧标 HEX。
-
-    排列顺序保持原数组顺序（与色块顺序一致），不按颜色排序，
-    便于读者把条形图与下方色块一一对应。
-    """
+    """生成竖条示意图：每个颜色一根竖条，等高并列，从左到右保持色板顺序。"""
     n = len(colors)
-    # 条长递减：从 n 递减到 1，保持视觉阶梯（不改变颜色顺序）
-    lengths = np.arange(n, 0, -1, dtype=float)
-    y = np.arange(n)[::-1]  # 顶部为第一个颜色
-
-    # 条高自适应：色多时变矮，整体高度大致恒定
-    fig_h = max(2.2, min(8.5, 0.42 * n + 0.6))
-    fig, ax = plt.subplots(figsize=(4.2, fig_h), dpi=120)
-
-    ax.barh(y, lengths, height=0.72, color=colors, edgecolor="none")
-    # 右侧 HEX 标签
-    max_len = lengths.max()
-    for yi, hexv in zip(y, colors):
-        ax.text(max_len * 1.02, yi, hexv.upper(), va="center", ha="left",
-                family="DejaVu Sans Mono, Menlo, monospace",
-                fontsize=max(5.5, min(8.5, 70 / max(n, 1) + 2)))
-
-    ax.set_xlim(0, max_len * 1.55)
-    ax.set_ylim(-0.6, n - 0.4)
-    ax.invert_yaxis()   # 第一个颜色在顶部
+    x = np.arange(n)
+    fig, ax = plt.subplots(figsize=(4.2, 1.5), dpi=120)
+    ax.bar(x, np.ones(n), width=0.78, color=colors, edgecolor="none")
+    ax.set_xlim(-0.6, n - 0.4)
+    ax.set_ylim(0, 1)
     ax.set_axis_off()
     fig.subplots_adjust(left=0.02, right=0.98, top=0.98, bottom=0.02)
     return fig
